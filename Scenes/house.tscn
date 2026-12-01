@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b61x7usq6u3oc"]
+
+[node name="House" type="Node3D" unique_id=1766888605]
+
+[node name="HouseGeometry" type="CSGCombiner3D" parent="." unique_id=422984892]
+use_collision = true
+
+[node name="BuildingBlock" type="CSGBox3D" parent="HouseGeometry" unique_id=1892934593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6322613, 5.2941875, -0.38731003)
+size = Vector3(20, 16, 20)
+
+[node name="HollowInterior" type="CSGBox3D" parent="HouseGeometry" unique_id=1610228070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86034966, 5.3688707, -0.19868565)
+size = Vector3(19, 15.6, 19)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="HouseGeometry" unique_id=230901124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16158295, 4, -0.396873)
+size = Vector3(19, 0.4, 19)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="HouseGeometry" unique_id=414809836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14458656, 8, -0.4336276)
+size = Vector3(19, 0.4, 19)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="HouseGeometry" unique_id=490202809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45127296, 12, -0.52186584)
+size = Vector3(19, 0.4, 19)
+
+[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry" unique_id=721985465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.821498, 4, 6.539826)
+size = Vector3(3, 1, 6)
+
+[node name="StairHole_Floor2" type="CSGBox3D" parent="HouseGeometry" unique_id=485546723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8332043, 8, 6.588732)
+size = Vector3(3, 1, 6)
+
+[node name="StairHole_Floor3" type="CSGBox3D" parent="HouseGeometry" unique_id=1739469915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7646065, 12, 6.3966417)
+size = Vector3(3, 1, 6)
+
+[node name="Stairs_1_to_2" type="CSGPolygon3D" parent="HouseGeometry" unique_id=1258744137]
+depth = 2.5
