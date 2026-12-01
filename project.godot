@@ -18,6 +18,29 @@ config/icon="res://icon.svg"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[input]
+
+"move_forward (W key)"={
+"deadzone": 0.2,
+"events": []
+}
+"move_backward (S key)"={
+"deadzone": 0.2,
+"events": []
+}
+"move_left (A key)"={
+"deadzone": 0.2,
+"events": []
+}
+"move_right (D key)"={
+"deadzone": 0.2,
+"events": []
+}
+"interact (E key or Left Mouse Click)"={
+"deadzone": 0.2,
+"events": []
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
