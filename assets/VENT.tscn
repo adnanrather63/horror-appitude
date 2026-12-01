@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bec7yx3lncqpi"]
+
+[ext_resource type="Script" uid="uid://b8eo3jx7lhdf0" path="res://assets/vent.gd" id="1_qaouc"]
+
+[node name="Vent" type="StaticBody3D" unique_id=2146194795]
+script = ExtResource("1_qaouc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2058252194]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=408916762]

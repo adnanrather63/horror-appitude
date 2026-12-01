@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://iucxolrna65y"]
+
+[ext_resource type="Script" uid="uid://b0l2xrfnl3unv" path="res://item_pickup.gd" id="1_w2dob"]
+[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://crystal_stone_rock.glb" id="2_4ynv1"]
+[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://screwdriver.glb" id="3_tinge"]
+
+[node name="ItemPickup" type="Node3D" unique_id=558592532]
+script = ExtResource("1_w2dob")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=329744988]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1494292362 instance=ExtResource("2_4ynv1")]
+transform = Transform3D(0.21385533, 0, 0, 0, 0.18237653, 0, 0, 0, 0.16564724, 0.7792175, 0.50185955, 0.1797378)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=533618245 instance=ExtResource("3_tinge")]
+transform = Transform3D(0.05678225, -0.002003747, 0, 0.003459025, 0.03289287, 0, 0, 0, 0.051480684, 1.5001268, 0.2248416, 0.50912255)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=859513443]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CollisionShape3D" unique_id=2028572965]
+transform = Transform3D(1, 0, 0, 0, 1.0610775, 0, 0, 0, 0.94498324, 1.0111598, 0.43358216, 0.3806938)

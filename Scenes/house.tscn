@@ -25,12 +25,12 @@ size = Vector3(19, 0.4, 19)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45127296, 12, -0.52186584)
 size = Vector3(19, 0.4, 19)
 
-[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry" unique_id=721985465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.821498, 4, 6.539826)
-size = Vector3(3, 1, 6)
-
 [node name="StairHole_Floor2" type="CSGBox3D" parent="HouseGeometry" unique_id=485546723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8332043, 8, 6.588732)
+size = Vector3(3, 1, 6)
+
+[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry/StairHole_Floor2" unique_id=721985465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011706352, -4, -0.04890585)
 size = Vector3(3, 1, 6)
 
 [node name="StairHole_Floor3" type="CSGBox3D" parent="HouseGeometry" unique_id=1739469915]
