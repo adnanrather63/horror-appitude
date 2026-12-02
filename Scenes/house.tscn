@@ -1,79 +1,86 @@
 [gd_scene format=3 uid="uid://b61x7usq6u3oc"]
 
-[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://assets/crystal_stone_rock.glb" id="1_n87ef"]
-[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://assets/screwdriver.glb" id="2_3jr7h"]
+[ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="1_okrnj"]
 
-[sub_resource type="Environment" id="Environment_7p874"]
-background_mode = 1
-background_color = Color(0.116343774, 0.14792383, 0.1805895, 1)
-volumetric_fog_enabled = true
-volumetric_fog_albedo = Color(0.049669262, 0.049669262, 0.049669262, 1)
+[node name="House" type="Node3D" unique_id=2089927705]
 
-[node name="House" type="Node3D" unique_id=1766888605]
-
-[node name="HouseGeometry" type="CSGCombiner3D" parent="." unique_id=422984892]
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1929463674]
 use_collision = true
 
-[node name="BuildingBlock" type="CSGBox3D" parent="HouseGeometry" unique_id=1892934593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6322613, 5.2941875, -0.38731003)
-size = Vector3(20, 16, 20)
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=335293762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.697201, 8.111389, 8.777275)
+size = Vector3(70.64637, 17.223, 64.65723)
 
-[node name="HollowInterior" type="CSGBox3D" parent="HouseGeometry" unique_id=1610228070]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86034966, 5.3688707, -0.19868565)
-size = Vector3(19, 15.6, 19)
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=956804121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.52063, 8.336517, 8.018127)
+operation = 2
+size = Vector3(66.533936, 12.007, 61.036255)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="HouseGeometry" unique_id=422386782]
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1027716949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.466862, 8.262283, 6.3764634)
+size = Vector3(22.63345, 12.704803, 1)
 
-[node name="Floor1" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=230901124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16158295, 4, -0.396873)
-size = Vector3(19, 0.4, 19)
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1736552257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12548828, 8.248791, -7.9090014)
+size = Vector3(0.74902344, 12.959091, 29.393387)
 
-[node name="Floor2" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=414809836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14458656, 8, -0.4336276)
-size = Vector3(19, 0.4, 19)
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=716249805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.038528, 4.3676124, 6.879594)
+operation = 2
+size = Vector3(3.1849823, 4.0695724, 2.1392365)
 
-[node name="Floor3" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=490202809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45127296, 12, -0.52186584)
-size = Vector3(19, 0.4, 19)
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=411110058]
+transform = Transform3D(0.061571207, 0, 0.99810266, 0, 1, 0, -0.99810266, 0, 0.061571207, -24.01035, 4.393856, 17.21177)
+operation = 2
+size = Vector3(3.4, 4.1047606, 3.2179687)
 
-[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=721985465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.821498, 3.720121, 6.222168)
-size = Vector3(3, 1, 6)
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1470549736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.736919, 8.291325, 20.199434)
+size = Vector3(66.96971, 12.353638, 1)
 
-[node name="StairHole_Floor2" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=485546723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.716134, 8.300408, 6.5110855)
-size = Vector3(3, 1, 6)
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1346669614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.328827, 4.0699196, 20.376112)
+operation = 2
+size = Vector3(2.7437134, 3.4682174, 1.7133789)
 
-[node name="StairHole_Floor3" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1739469915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8576922, 12.29664, 6.3792877)
-size = Vector3(3, 1, 6)
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=458487804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048128366, 8.316544, 13.290909)
+size = Vector3(1, 12.198303, 13.194702)
 
-[node name="Stairs_1_to_2" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1258744137]
-transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 6.8927083, 3.096171, 8.673403)
-polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
-depth = 2.5
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1439431963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009832859, 4.1765995, 12.548791)
+operation = 2
+size = Vector3(1.2844238, 3.6880112, 2.8046837)
 
-[node name="Stairs_2_to_3" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1869537203]
-transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 2.3373945, 7.31401, 8.203223)
-polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
-depth = 2.5
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1048266105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.689949, 1.8680305, -1.9771271)
+size = Vector3(142.31226, 1, 118.02176)
 
-[node name="Stairs_3_to_4" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=152418605]
-transform = Transform3D(0.00047464858, 0.010302185, -0.9811219, -0.013726271, 0.8245925, 0.0122468155, 0.8889573, 0.0127269225, 0.00071294926, 6.822462, 11.594208, 8.804657)
-polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
-depth = 2.5
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=830863416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.71405, 4.8479376, 56.42513)
+size = Vector3(142.35571, 5.8183594, 1)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=980145765]
-environment = SubResource("Environment_7p874")
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=541511564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93.35863, 5.0460935, -2.5282326)
+size = Vector3(1, 5.434265, 116.93787)
 
-[node name="Sketchfab_Scene" parent="." unique_id=1494292362 instance=ExtResource("1_n87ef")]
-transform = Transform3D(0.20193852, 0, 0, 0, 0.26494437, 0, 0, 0, 0.22031549, -5.011, 0.447, 5.092)
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1911830620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.564537, 5.0367255, -60.554573)
+size = Vector3(142.02728, 5.4158936, 1)
 
-[node name="Sketchfab_Scene2" parent="." unique_id=1456327719 instance=ExtResource("1_n87ef")]
-transform = Transform3D(0.074552186, 0, 0, 0, 0.20482215, 0, 0, 0, 0.13366036, 8.529772, 4.2987323, -8.958401)
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=919697028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.9435, 5.0249224, -2.2480354)
+size = Vector3(1, 5.4381104, 116.444336)
 
-[node name="Sketchfab_Scene3" parent="." unique_id=188265521 instance=ExtResource("1_n87ef")]
-transform = Transform3D(0.08647119, 0, 0, 0, 0.08746489, 0, 0, 0, 0.09104738, -9.365875, 8.258082, -9.09622)
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=278956775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.541335, 15.565926, 34.783543)
+operation = 2
+size = Vector3(14.564911, 2.7371063, 7.5776367)
 
-[node name="Sketchfab_Scene4" parent="." unique_id=533618245 instance=ExtResource("2_3jr7h")]
-transform = Transform3D(0.06669181, 0, 0, 0, 0.06961135, 0, 0, 0, 0.07740557, 0.6440683, 4.617805, 8.225753)
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=904267976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.228695, 4.2327676, 19.943962)
+operation = 2
+size = Vector3(3.1047974, 3.7098541, 1.698246)
+
+[node name="Player" parent="." unique_id=1914617561 instance=ExtResource("1_okrnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.579795, 0)
