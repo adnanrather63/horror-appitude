@@ -6,9 +6,11 @@
 script = ExtResource("1_xhoai")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=15799215]
+transform = Transform3D(1099.19, 0, 0, 0, 504.91846, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2050427179]
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=327028770]
+transform = Transform3D(155.59828, 0, 0, 0, 158.28505, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="KillZone" type="Area3D" parent="CollisionShape3D2" unique_id=452141706]
