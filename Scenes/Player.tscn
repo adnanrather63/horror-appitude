@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cx7hthx6lcpgq"]
+
+[ext_resource type="Script" uid="uid://cj3tgj02hgwrj" path="res://Scripts/node_3d.gd" id="1_rpqav"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7hr0d"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7hr0d"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1914617561]
+script = ExtResource("1_rpqav")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1530038301]
+shape = SubResource("CapsuleShape3D_7hr0d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1486229493]
+transform = Transform3D(1, 0, 0, 0, 1.2022787, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_7hr0d")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1441021362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0027417, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=456665162]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=274811586]
+spot_range = 15.0

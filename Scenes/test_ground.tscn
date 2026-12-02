@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://csy4a8yay7xwu"]
+
+[ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="1_quavu"]
+
+[node name="TestGround" type="Node3D" unique_id=252132695]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1805266864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26739502, 0, 1.5968018)
+use_collision = true
+size = Vector3(17.612427, 1, 63.442627)
+
+[node name="Player" parent="CSGBox3D" unique_id=1914617561 instance=ExtResource("1_quavu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1786847, -28.257679)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b61x7usq6u3oc"]
 
-[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://crystal_stone_rock.glb" id="1_n87ef"]
-[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://screwdriver.glb" id="2_3jr7h"]
+[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://assets/crystal_stone_rock.glb" id="1_n87ef"]
+[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://assets/screwdriver.glb" id="2_3jr7h"]
 
 [sub_resource type="Environment" id="Environment_7p874"]
 background_mode = 1
