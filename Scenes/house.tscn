@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://b61x7usq6u3oc"]
 
+[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://crystal_stone_rock.glb" id="1_n87ef"]
+[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://screwdriver.glb" id="2_3jr7h"]
+
+[sub_resource type="Environment" id="Environment_7p874"]
+background_mode = 1
+background_color = Color(0.116343774, 0.14792383, 0.1805895, 1)
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0.049669262, 0.049669262, 0.049669262, 1)
+
 [node name="House" type="Node3D" unique_id=1766888605]
 
 [node name="HouseGeometry" type="CSGCombiner3D" parent="." unique_id=422984892]
@@ -13,41 +22,58 @@ size = Vector3(20, 16, 20)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86034966, 5.3688707, -0.19868565)
 size = Vector3(19, 15.6, 19)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="HouseGeometry" unique_id=230901124]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="HouseGeometry" unique_id=422386782]
+
+[node name="Floor1" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=230901124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16158295, 4, -0.396873)
 size = Vector3(19, 0.4, 19)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="HouseGeometry" unique_id=414809836]
+[node name="Floor2" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=414809836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14458656, 8, -0.4336276)
 size = Vector3(19, 0.4, 19)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="HouseGeometry" unique_id=490202809]
+[node name="Floor3" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=490202809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45127296, 12, -0.52186584)
 size = Vector3(19, 0.4, 19)
 
-[node name="StairHole_Floor2" type="CSGBox3D" parent="HouseGeometry" unique_id=485546723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8332043, 8, 6.588732)
+[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=721985465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.821498, 3.720121, 6.222168)
 size = Vector3(3, 1, 6)
 
-[node name="StairHole_Floor1" type="CSGBox3D" parent="HouseGeometry/StairHole_Floor2" unique_id=721985465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011706352, -4, -0.04890585)
+[node name="StairHole_Floor2" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=485546723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.716134, 8.300408, 6.5110855)
 size = Vector3(3, 1, 6)
 
-[node name="StairHole_Floor3" type="CSGBox3D" parent="HouseGeometry" unique_id=1739469915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7646065, 12, 6.3966417)
+[node name="StairHole_Floor3" type="CSGBox3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1739469915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8576922, 12.29664, 6.3792877)
 size = Vector3(3, 1, 6)
 
-[node name="Stairs_1_to_2" type="CSGPolygon3D" parent="HouseGeometry" unique_id=1258744137]
-transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 6.888464, 1.5039103, 8.648819)
+[node name="Stairs_1_to_2" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1258744137]
+transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 6.8927083, 3.096171, 8.673403)
 polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
 depth = 2.5
 
-[node name="Stairs_1_to_3" type="CSGPolygon3D" parent="HouseGeometry" unique_id=1869537203]
-transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 6.885, 8, 8.634)
+[node name="Stairs_2_to_3" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=1869537203]
+transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 2.3373945, 7.31401, 8.203223)
 polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
 depth = 2.5
 
-[node name="Stairs_1_to_4" type="CSGPolygon3D" parent="HouseGeometry" unique_id=152418605]
-transform = Transform3D(0.00047464855, 0.0021982405, -0.981195, -0.013726272, 0.8246538, 0.0026068226, 0.8889573, 0.012732197, 0.0005641384, 6.9112434, 10.389011, 8.786001)
+[node name="Stairs_3_to_4" type="CSGPolygon3D" parent="HouseGeometry/NavigationRegion3D" unique_id=152418605]
+transform = Transform3D(0.00047464858, 0.010302185, -0.9811219, -0.013726271, 0.8245925, 0.0122468155, 0.8889573, 0.0127269225, 0.00071294926, 6.822462, 11.594208, 8.804657)
 polygon = PackedVector2Array(-6.749212, -3.9943116, -0.18955135, 0.70496225, 0.93831825, 0.7124243, 1.0725822, -3.6955376)
 depth = 2.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=980145765]
+environment = SubResource("Environment_7p874")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1494292362 instance=ExtResource("1_n87ef")]
+transform = Transform3D(0.20193852, 0, 0, 0, 0.26494437, 0, 0, 0, 0.22031549, -5.011, 0.447, 5.092)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1456327719 instance=ExtResource("1_n87ef")]
+transform = Transform3D(0.074552186, 0, 0, 0, 0.20482215, 0, 0, 0, 0.13366036, 8.529772, 4.2987323, -8.958401)
+
+[node name="Sketchfab_Scene3" parent="." unique_id=188265521 instance=ExtResource("1_n87ef")]
+transform = Transform3D(0.08647119, 0, 0, 0, 0.08746489, 0, 0, 0, 0.09104738, -9.365875, 8.258082, -9.09622)
+
+[node name="Sketchfab_Scene4" parent="." unique_id=533618245 instance=ExtResource("2_3jr7h")]
+transform = Transform3D(0.06669181, 0, 0, 0, 0.06961135, 0, 0, 0, 0.07740557, 0.6440683, 4.617805, 8.225753)

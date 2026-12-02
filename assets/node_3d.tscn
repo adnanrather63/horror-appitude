@@ -15,6 +15,7 @@ shape = SubResource("CapsuleShape3D_7hr0d")
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=456665162]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Head" unique_id=274811586]
+spot_range = 15.0
 
 [node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=1611586586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
