@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c8lmw2q10cme0"]
+
+[ext_resource type="Script" uid="uid://b3bylkxcxrlve" path="res://Scripts/door.gd" id="1_w6aom"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w6aom"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6xrn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p0e35"]
+
+[sub_resource type="Animation" id="Animation_p0e35"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w6aom"]
+resource_name = "open_door"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p0e35"]
+_data = {
+&"RESET": SubResource("Animation_p0e35"),
+&"open_door": SubResource("Animation_w6aom")
+}
+
+[node name="Door" type="Node3D" unique_id=644099699]
+script = ExtResource("1_w6aom")
+
+[node name="Hinge" type="AnimatableBody3D" parent="." unique_id=317916306]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge" unique_id=109749157]
+shape = SubResource("BoxShape3D_w6aom")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=19226401]
+transform = Transform3D(0.40563744, 0, 0, 0, 0.71023536, 0, 0, 0, 0.03890697, 0, 0, 0)
+mesh = SubResource("BoxMesh_v6xrn")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=468308131]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=211522478]
+shape = SubResource("BoxShape3D_p0e35")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1566834513]
+libraries/ = SubResource("AnimationLibrary_p0e35")
