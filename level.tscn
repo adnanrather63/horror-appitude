@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dpof3ln1ta2bx"]
+
+[ext_resource type="PackedScene" uid="uid://b6k47em26qcsp" path="res://Scenes/key.tscn" id="1_u52ul"]
+[ext_resource type="PackedScene" uid="uid://c8lmw2q10cme0" path="res://Scenes/door.tscn" id="2_oi3di"]
+[ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="3_0b4ue"]
+
+[node name="Node3D" type="Node3D" unique_id=1605424731]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=378151584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6412048, 0, -1.0237732)
+use_collision = true
+size = Vector3(9.520447, 1, 7.0082397)
+
+[node name="Key" parent="CSGBox3D" unique_id=2048092874 instance=ExtResource("1_u52ul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6412048, 1.0253634, 1.8222666)
+
+[node name="Door" parent="CSGBox3D" unique_id=644099699 instance=ExtResource("2_oi3di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6412048, 1.1134806, -1.8473163)
+
+[node name="Player" parent="." unique_id=1914617561 instance=ExtResource("3_0b4ue")]
+transform = Transform3D(0.47646806, 0, 0, 0, 0.43882814, 0, 0, 0, 0.48747686, 0, 1.8619254, -1.7120992)

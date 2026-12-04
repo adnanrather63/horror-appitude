@@ -9,7 +9,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_p0e35"]
 
 [sub_resource type="Animation" id="Animation_p0e35"]
-length = 0.001
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -17,10 +17,10 @@ tracks/0/path = NodePath("Hinge:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_w6aom"]
@@ -47,6 +47,7 @@ _data = {
 
 [node name="Door" type="Node3D" unique_id=644099699]
 script = ExtResource("1_w6aom")
+required_key_id = "door_1"
 
 [node name="Hinge" type="AnimatableBody3D" parent="." unique_id=317916306]
 

@@ -5,15 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://assets/screwdriver.glb" id="3_147ey"]
 
 [node name="ItemPickup" type="Node3D" unique_id=558592532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60219324, 0)
 script = ExtResource("1_f1ybe")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=329744988]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1494292362 instance=ExtResource("2_l1mr0")]
-transform = Transform3D(0.21385533, 0, 0, 0, 0.18237653, 0, 0, 0, 0.16564724, 0.7792175, 0.50185955, 0.1797378)
+transform = Transform3D(0.21385533, 0, 0, 0, 0.18237653, 0, 0, 0, 0.16564724, 0.7792175, 1.7743934, 0.1797378)
 
 [node name="Sketchfab_Scene2" parent="." unique_id=1639110912 instance=ExtResource("3_147ey")]
-transform = Transform3D(0.05678225, -0.002003747, 0, 0.003459025, 0.03289287, 0, 0, 0, 0.051480684, 1.5001268, 0.2248416, 0.50912255)
+transform = Transform3D(0.05678225, -0.002003747, 0, 0.003459025, 0.03289287, 0, 0, 0, 0.051480684, 1.4049904, 1.7865707, 0.50912255)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=859513443]
 

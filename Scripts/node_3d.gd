@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+var keys: Array[String] = []
 @export var speed: float = 6.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002

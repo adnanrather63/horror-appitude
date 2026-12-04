@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cune3ohwop1p1" path="res://assets/crystal_stone_rock_2.png" id="1_iqtyj"]
 [ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="1_okrnj"]
 [ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://assets/screwdriver.glb" id="2_n87ef"]
+[ext_resource type="PackedScene" uid="uid://c8lmw2q10cme0" path="res://Scenes/door.tscn" id="4_bu6dc"]
 [ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://assets/crystal_stone_rock.glb" id="4_xi0mm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu6dc"]
@@ -270,11 +271,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.374142, 47.59862, -20.382
 operation = 2
 size = Vector3(8.7552185, 9.216553, 3.1041489)
 
-[node name="Player" parent="." unique_id=1914617561 instance=ExtResource("1_okrnj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.867138, 52.472218, -0.33961868)
-
 [node name="ScrewDriver" parent="." unique_id=1639110912 instance=ExtResource("2_n87ef")]
 transform = Transform3D(0.15939277, 0, 0, 0, 0.16336301, 0, 0, 0, 0.17451866, 42.574745, 2.6224132, -21.046871)
+
+[node name="Door" parent="ScrewDriver" unique_id=644099699 instance=ExtResource("4_bu6dc")]
+transform = Transform3D(3.290788, 0, 0, 0, 14.461334, 0, 0, 0, 144.79858, -318.46036, 404.08362, 330.833)
 
 [node name="Crystal1" parent="." unique_id=894360639 instance=ExtResource("4_xi0mm")]
 transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 13.44062, 15.498323, -17.12249)
@@ -287,3 +288,6 @@ transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 32.
 
 [node name="Crystal4" parent="." unique_id=491275292 instance=ExtResource("4_xi0mm")]
 transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 29.879593, 2.651505, 52.177727)
+
+[node name="Player" parent="." unique_id=1914617561 instance=ExtResource("1_okrnj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 59.098236, 0)
