@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bq30jqjhmcuog"]
+
+[ext_resource type="Script" uid="uid://dmy6lqvo1o4xp" path="res://sliding_door.gd" id="1_hgm2i"]
+[ext_resource type="PackedScene" uid="uid://7nrtd0pgxsm7" path="res://assets/japanese_sliding_panel_door.glb" id="2_41q4p"]
+[ext_resource type="AudioStream" uid="uid://ci0pq4kpimee" path="res://assets/freesound_community-sliding-noise-v2-83483.mp3" id="3_41q4p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpc64"]
+size = Vector3(2.8041992, 4.8393555, 0.18554688)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_havef"]
+size = Vector3(2.8535156, 4.7391357, 7.057831)
+
+[node name="SlidingDoor" type="Node3D" unique_id=1505832763]
+script = ExtResource("1_hgm2i")
+
+[node name="DoorModel" parent="." unique_id=1900951024 instance=ExtResource("2_41q4p")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorModel" unique_id=373891277]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorModel/StaticBody3D" unique_id=839417283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9020996, 1.9196777, 0.015625)
+shape = SubResource("BoxShape3D_wpc64")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=362860021]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1136202389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9267578, 1.8695679, -0.3995819)
+shape = SubResource("BoxShape3D_havef")
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="." unique_id=905582903]
+stream = ExtResource("3_41q4p")

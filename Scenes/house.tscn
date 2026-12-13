@@ -2,9 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cune3ohwop1p1" path="res://assets/crystal_stone_rock_2.png" id="1_iqtyj"]
 [ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="1_okrnj"]
-[ext_resource type="PackedScene" uid="uid://bu6jki77pxro7" path="res://assets/screwdriver.glb" id="2_n87ef"]
-[ext_resource type="PackedScene" uid="uid://c8lmw2q10cme0" path="res://Scenes/door.tscn" id="4_bu6dc"]
-[ext_resource type="PackedScene" uid="uid://byu1qg2dmqp82" path="res://assets/crystal_stone_rock.glb" id="4_xi0mm"]
+[ext_resource type="PackedScene" uid="uid://bq30jqjhmcuog" path="res://sliding_door.tscn" id="3_3jr7h"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu6dc"]
 albedo_texture = ExtResource("1_iqtyj")
@@ -107,15 +105,6 @@ size = Vector3(43.649246, 12.12439, 1)
 transform = Transform3D(0.00951188, 0, -0.99995476, 0, 1, 0, 0.99995476, 0, 0.00951188, 20.905739, 4.4526587, -0.023007907)
 operation = 2
 size = Vector3(1.2844238, 4.1632137, 2.8046837)
-
-[node name="CSGBox3D22" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1881291613]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.182674, 3.8200083, 26.687668)
-size = Vector3(2.28833, 3.038269, 9.186523)
-
-[node name="CSGBox3D23" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1033803521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.17567, 3.7906628, 26.502558)
-operation = 2
-size = Vector3(1.5273438, 2.1024933, 10.545578)
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2086862187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.823975, 21.150974, 22.479713)
@@ -271,23 +260,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.374142, 47.59862, -20.382
 operation = 2
 size = Vector3(8.7552185, 9.216553, 3.1041489)
 
-[node name="ScrewDriver" parent="." unique_id=1639110912 instance=ExtResource("2_n87ef")]
-transform = Transform3D(0.15939277, 0, 0, 0, 0.16336301, 0, 0, 0, 0.17451866, 42.574745, 2.6224132, -21.046871)
-
-[node name="Door" parent="ScrewDriver" unique_id=644099699 instance=ExtResource("4_bu6dc")]
-transform = Transform3D(3.290788, 0, 0, 0, 14.461334, 0, 0, 0, 144.79858, -318.46036, 404.08362, 330.833)
-
-[node name="Crystal1" parent="." unique_id=894360639 instance=ExtResource("4_xi0mm")]
-transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 13.44062, 15.498323, -17.12249)
-
-[node name="Crystal2" parent="." unique_id=374064655 instance=ExtResource("4_xi0mm")]
-transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, -28.905195, 47.527603, 20.452023)
-
-[node name="Crystal3" parent="." unique_id=1307868565 instance=ExtResource("4_xi0mm")]
-transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 32.454037, 28.599766, -8.433865)
-
-[node name="Crystal4" parent="." unique_id=491275292 instance=ExtResource("4_xi0mm")]
-transform = Transform3D(0.26942533, 0, 0, 0, 0.3378046, 0, 0, 0, 0.22507161, 29.879593, 2.651505, 52.177727)
-
 [node name="Player" parent="." unique_id=1914617561 instance=ExtResource("1_okrnj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 59.098236, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 56.956055, -10.374631)
+
+[node name="SlidingDoor" parent="." unique_id=1505832763 instance=ExtResource("3_3jr7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6486893, 47.781063, 0)
