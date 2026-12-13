@@ -8,7 +8,7 @@
 size = Vector3(2.8041992, 4.8393555, 0.18554688)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_havef"]
-size = Vector3(4.7929688, 8.5729065, 7.057831)
+size = Vector3(4.7929688, 6.359415, 7.057831)
 
 [node name="SlidingDoor" type="Node3D" unique_id=1505832763]
 script = ExtResource("1_hgm2i")
@@ -26,7 +26,7 @@ shape = SubResource("BoxShape3D_wpc64")
 [node name="InteractArea" type="Area3D" parent="." unique_id=362860021]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1136202389]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8964844, 3.037094, -0.3995819)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8964844, 4.14384, -0.3995819)
 shape = SubResource("BoxShape3D_havef")
 
 [node name="OpenSound" type="AudioStreamPlayer3D" parent="." unique_id=905582903]
