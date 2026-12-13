@@ -1,26 +1,29 @@
 [gd_scene format=3 uid="uid://cx7hthx6lcpgq"]
 
 [ext_resource type="Script" uid="uid://cj3tgj02hgwrj" path="res://Scripts/node_3d.gd" id="1_rpqav"]
+[ext_resource type="PackedScene" uid="uid://cwh85qvnqholm" path="res://assets/cartoon_kid.glb" id="2_kyqiw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7hr0d"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7hr0d"]
+height = 3.5
 
 [node name="Player" type="CharacterBody3D" unique_id=1914617561 groups=["player"]]
 script = ExtResource("1_rpqav")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1530038301]
-shape = SubResource("CapsuleShape3D_7hr0d")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1486229493]
-transform = Transform3D(1, 0, 0, 0, 1.2022787, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("CapsuleMesh_7hr0d")
+speed = 10.0
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1441021362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0027417, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55323994, 0.14762306)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=456665162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.578197, -0.91731393)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=274811586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.631537, 0)
 spot_range = 42.246284
 spot_angle = 53.647316
+
+[node name="Sketchfab_Scene" parent="." unique_id=1830045353 instance=ExtResource("2_kyqiw")]
+transform = Transform3D(-2.7984235, 0, 0.27680424, 0, 2.8120804, 0, -0.27680424, 0, -2.7984235, 0, -1.912539, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1530038301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47088623, -0.6874502)
+shape = SubResource("CapsuleShape3D_7hr0d")

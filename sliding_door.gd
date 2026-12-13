@@ -2,16 +2,17 @@ extends Node3D
 
 @export var slide_height: float = 3.5 
 @export var slide_duration: float = 1.5
-@export var required_key_id: String = ""
 
 @onready var door_model: Node3D = $DoorModel
 @onready var interact_area: Area3D = $InteractArea
 @onready var open_sound: AudioStreamPlayer3D = $OpenSound
+@onready var prompt_label: Label = $CanvasLayer/PromptLabel
 
 var player_nearby: Node = null
 var is_open: bool = false
 
 func _ready() -> void:
+		prompt_label.visible = false
 		interact_area.body_entered.connect(_on_body_entered)
 		interact_area.body_exited.connect(_on_body_exited)
 		
@@ -19,15 +20,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if player_nearby == null or is_open:
 				return
 		if event.is_action_pressed("interact"):
-				try_open(player_nearby)
+				open_door()
 				
-func try_open(player: Node) -> void:
-		if required_key_id != "":
-				if not ("keys" in player and required_key_id in player.keys):
-						print("Locked! Need key: ", required_key_id)
-						return
+func open_door() -> void:
 						
 		is_open = true
+		prompt_label.visible = false
 		
 		if open_sound.stream:
 				open_sound.play()
@@ -41,6 +39,8 @@ func try_open(player: Node) -> void:
 func _on_body_entered(body: Node3D) -> void:
 		if body.is_in_group("player"):
 				player_nearby = body
+				prompt_label.visible = true
 func _on_body_exited(body: Node3D) -> void:
 		if body == player_nearby:
 				player_nearby = null
+				prompt_label.visible = false
