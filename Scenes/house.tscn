@@ -5,7 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://c2be1xhgbek5d" path="res://assets/abandoned_horror_wall_with_blood_splatter_0.jpg" id="1_xi0mm"]
 [ext_resource type="PackedScene" uid="uid://bq30jqjhmcuog" path="res://sliding_door.tscn" id="3_3jr7h"]
 [ext_resource type="PackedScene" uid="uid://ovn5akdxkfy0" path="res://assets/floor_1_horror.glb" id="3_bu6dc"]
+[ext_resource type="PackedScene" uid="uid://bn7nxg2syfdx3" path="res://assets/simple_grass_chunks.glb" id="6_gau5j"]
 [ext_resource type="PackedScene" uid="uid://c5t7pl7gbaxko" path="res://assets/decaying_prison_cell_interior.glb" id="6_l3jqw"]
+[ext_resource type="PackedScene" uid="uid://bkooeyeml5usx" path="res://assets/old_rusty_car.glb" id="7_gau5j"]
+[ext_resource type="PackedScene" uid="uid://d7d8tl0f6hkx" path="res://assets/fuel_can_2k.glb" id="9_7ug6d"]
+[ext_resource type="PackedScene" uid="uid://bwiqsmlxsr8uc" path="res://assets/abandoned_retro_refrigerator_-_post-apocalyptic.glb" id="10_lmwq5"]
+[ext_resource type="PackedScene" uid="uid://cgermauibibd3" path="res://assets/round_table_and_chairs_game_prop.glb" id="11_x4svt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l3jqw"]
 albedo_texture = ExtResource("1_xi0mm")
@@ -403,10 +408,16 @@ transform = Transform3D(0.28548437, 0, 0, 0, 0.24930352, 0, 0, 0, 0.22709824, -2
 transform = Transform3D(0.28548437, 0, 0, 0, 0.24930352, 0, 0, 0, 0.24869202, -25.617193, 2.552939, 98.20786)
 
 [node name="Sketchfab_Scene5" parent="CSGCombiner3D" unique_id=879870510 instance=ExtResource("3_bu6dc")]
-transform = Transform3D(0.28548437, 0, 0, 0, 0.24930352, 0, 0, 0, 0.36152887, -25.617193, 2.552939, 114.14732)
+transform = Transform3D(0.28548437, 0, 0, 0, 0.24930352, 0, 0, 0, 0.36152887, -25.617193, 2.552939, 118.218704)
+
+[node name="Sketchfab_Scene" parent="CSGCombiner3D" unique_id=1637128815 instance=ExtResource("6_l3jqw")]
+transform = Transform3D(4.787055, 0, 0, 0, 4.787055, 0, 0, 0, 4.787055, 84.5638, 2.9199522, 28.442295)
+
+[node name="Sketchfab_Scene10" parent="CSGCombiner3D" unique_id=1546560752 instance=ExtResource("7_gau5j")]
+transform = Transform3D(0.020118115, 0, -0.0006885031, 0, 0.02110435, 0, 0.0007229322, 0, 0.019160002, 74.620056, 2.7277336, -9.98048)
 
 [node name="Player" parent="." unique_id=1914617561 instance=ExtResource("1_okrnj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 56.956055, -10.374631)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.987953, 4.6227646, -17.589516)
 
 [node name="SlidingDoor" parent="." unique_id=1505832763 instance=ExtResource("3_3jr7h")]
 transform = Transform3D(0.024990523, 0, 0.9996877, 0, 1, 0, -0.9996877, 0, 0.024990523, 20.738405, 48.180813, -6.1379094)
@@ -450,6 +461,30 @@ transform = Transform3D(-0.9999597, 0, -0.008970836, 0, 1, 0, 0.008970836, 0, -0
 [node name="SlidingDoor9" parent="." unique_id=1261476136 instance=ExtResource("3_3jr7h")]
 transform = Transform3D(-0.003124103, 0, 0.9999951, 0, 1, 0, -0.9999951, 0, -0.003124103, 12.318667, 29.155413, -11.005091)
 
+[node name="Sketchfab_Scene2" parent="." unique_id=827669809 instance=ExtResource("6_gau5j")]
+transform = Transform3D(15.987311, 0, 0, 0, 1, 0, 0, 0, 43.20308, 50.0403, 2.4099898, 7.6990113)
+
+[node name="Sketchfab_Scene3" parent="." unique_id=828980358 instance=ExtResource("6_gau5j")]
+transform = Transform3D(21.55266, 0, 0, 0, 1, 0, 0, 0, 47.47677, 31.104748, 2.409986, -59.149517)
+
+[node name="Sketchfab_Scene9" parent="." unique_id=1591314745 instance=ExtResource("6_gau5j")]
+transform = Transform3D(21.55266, 0, 0, 0, 1, 0, 0, 0, 47.47677, -92.75501, 2.3779712, -37.420647)
+
+[node name="Sketchfab_Scene5" parent="." unique_id=895591459 instance=ExtResource("6_gau5j")]
+transform = Transform3D(21.55266, 0, 0, 0, 1, 0, 0, 0, 47.47677, 20.815472, 2.4099898, -58.529167)
+
+[node name="Sketchfab_Scene4" parent="." unique_id=994884268 instance=ExtResource("6_gau5j")]
+transform = Transform3D(-0.5555358, 0, -47.460995, 0, 1, 0, 21.5455, 0, -1.2237487, 31.725359, 2.4099898, -87.84242)
+
+[node name="Sketchfab_Scene6" parent="." unique_id=1081227256 instance=ExtResource("6_gau5j")]
+transform = Transform3D(0.6386386, 0, 47.45592, 0, 1, 0, -21.543198, 0, 1.4068098, 26.52024, 2.4099898, 105.64209)
+
+[node name="Sketchfab_Scene7" parent="." unique_id=582069490 instance=ExtResource("6_gau5j")]
+transform = Transform3D(0.6386386, 0, 47.45592, 0, 1, 0, -21.543198, 0, 1.4068098, 26.689642, 2.4099898, 99.92768)
+
+[node name="Sketchfab_Scene8" parent="." unique_id=213292541 instance=ExtResource("6_gau5j")]
+transform = Transform3D(0.6386386, 0, 47.45592, 0, 1, 0, -21.543198, 0, 1.4068098, -42.385757, 2.4099898, 108.178604)
+
 [node name="SlidingDoor10" parent="." unique_id=2031055529 instance=ExtResource("3_3jr7h")]
 transform = Transform3D(-0.003124103, 0, 0.9999951, 0, 1, 0, -0.9999951, 0, -0.003124103, 12.419684, 29.155413, 21.329445)
 
@@ -459,5 +494,14 @@ transform = Transform3D(-0.003124103, 0, 0.9999951, 0, 1, 0, -0.9999951, 0, -0.0
 [node name="SlidingDoor2" parent="." unique_id=2124572304 instance=ExtResource("3_3jr7h")]
 transform = Transform3D(0.024990523, 0, 0.9996877, 0, 1, 0, -0.9996877, 0, 0.024990523, 19.784136, 48.180813, 31.118893)
 
-[node name="Sketchfab_Scene" parent="." unique_id=1637128815 instance=ExtResource("6_l3jqw")]
-transform = Transform3D(4.787055, 0, 0, 0, 4.787055, 0, 0, 0, 4.787055, 84.5638, 2.9199522, 28.442295)
+[node name="Sketchfab_Scene" parent="." unique_id=1363077174 instance=ExtResource("9_7ug6d")]
+transform = Transform3D(3.5829082, 0, 0, 0, 3.0168414, 0, 0, 0, 3.9184275, 71.12065, 2.5118375, -12.142735)
+
+[node name="Sketchfab_Scene10" parent="." unique_id=739847581 instance=ExtResource("9_7ug6d")]
+transform = Transform3D(3.5829082, 0, 0, 0, 3.0168414, 0, 0, 0, 3.9184275, 70.78012, 2.4796176, -15.084658)
+
+[node name="Sketchfab_Scene11" parent="." unique_id=1727055404 instance=ExtResource("10_lmwq5")]
+transform = Transform3D(2.5352943, 0, 0, 0, 6.0426383, 0, 0, 0, 5.6269655, 1.5148377, 3.6326, -6.4224443)
+
+[node name="Sketchfab_Scene12" parent="." unique_id=1584446668 instance=ExtResource("11_x4svt")]
+transform = Transform3D(3.6586676, 0, 0, 0, 2.769852, 0, 0, 0, 3.9495459, 11.34321, 2.3680482, -12.0581)
