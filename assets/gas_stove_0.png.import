@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv3hn4l048en7"
-path.s3tc="res://.godot/imported/damaged_old_stylized_chair_0.jpg-4e8f6bc347bbe7443328324e8fec9c82.s3tc.ctex"
+uid="uid://6c38ifjypr7m"
+path.s3tc="res://.godot/imported/gas_stove_0.png-fa8b496cae793815427a74a5eed6fc50.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "9cb4a3bde91b26b698a64c73ca9c1196"
+"md5": "c7d3a8064f7b81f861c15e901c7f3ab3"
 }
 
 [deps]
 
-source_file="res://addons/damaged_old_stylized_chair_0.jpg"
-dest_files=["res://.godot/imported/damaged_old_stylized_chair_0.jpg-4e8f6bc347bbe7443328324e8fec9c82.s3tc.ctex"]
+source_file="res://assets/gas_stove_0.png"
+dest_files=["res://.godot/imported/gas_stove_0.png-fa8b496cae793815427a74a5eed6fc50.s3tc.ctex"]
 
 [params]
 

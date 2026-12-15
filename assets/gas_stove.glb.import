@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b3vteoerthfd1"
-path="res://.godot/imported/wooden_center_table.glb-80cb08f38e1c33486724a70cb9fea625.scn"
+uid="uid://iatauxycc2ya"
+path="res://.godot/imported/gas_stove.glb-fb6678ec9b09917b7599cee838259307.scn"
 
 [deps]
 
-source_file="res://addons/wooden_center_table.glb"
-dest_files=["res://.godot/imported/wooden_center_table.glb-80cb08f38e1c33486724a70cb9fea625.scn"]
+source_file="res://assets/gas_stove.glb"
+dest_files=["res://.godot/imported/gas_stove.glb-fb6678ec9b09917b7599cee838259307.scn"]
 
 [params]
 

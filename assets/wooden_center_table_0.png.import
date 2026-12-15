@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfhydy8lrxt41"
+uid="uid://bori442moa4xu"
 path.s3tc="res://.godot/imported/wooden_center_table_0.png-d9736953f93a46ef576cead9a28df4f7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "b003840d375eed33f633ca10cfeb5638"
 }
 
 [deps]
