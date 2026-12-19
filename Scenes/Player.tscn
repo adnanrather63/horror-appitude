@@ -17,8 +17,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55323994, 0.14762306)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.578197, -0.91731393)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=274811586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.631537, 0)
-spot_range = 110.61144
+transform = Transform3D(0.89180136, 0, 0, 0, 0.89180136, 0, 0, 0, 0.89180136, 0, 1.6315368, 0)
+spot_range = 2192.2825
 spot_angle = 53.647316
 
 [node name="Sketchfab_Scene" parent="." unique_id=1830045353 instance=ExtResource("2_kyqiw")]
