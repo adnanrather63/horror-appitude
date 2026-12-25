@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bq30jqjhmcuog"]
 
-[ext_resource type="Script" uid="uid://dmy6lqvo1o4xp" path="res://sliding_door.gd" id="1_hgm2i"]
+[ext_resource type="Script" uid="uid://dmy6lqvo1o4xp" path="res://Scripts/sliding_door.gd" id="1_hgm2i"]
 [ext_resource type="PackedScene" uid="uid://7nrtd0pgxsm7" path="res://assets/japanese_sliding_panel_door.glb" id="2_41q4p"]
 [ext_resource type="AudioStream" uid="uid://ci0pq4kpimee" path="res://assets/freesound_community-sliding-noise-v2-83483.mp3" id="3_41q4p"]
 

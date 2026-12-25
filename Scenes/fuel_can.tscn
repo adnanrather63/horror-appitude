@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dvfvqj6a56doy"]
+
+[ext_resource type="Script" uid="uid://d2xll05eg7uqy" path="res://Scripts/fuel_can.gd" id="1_dbhi0"]
+[ext_resource type="PackedScene" uid="uid://d7d8tl0f6hkx" path="res://assets/fuel_can_2k.glb" id="1_jk866"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1vxa"]
+size = Vector3(1.314209, 1.3647461, 1.112793)
+
+[node name="FuelCan" type="Area3D" unique_id=2139820583]
+script = ExtResource("1_dbhi0")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1363077174 instance=ExtResource("1_jk866")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07142609, -0.123067856, -0.030112147)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1652517974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010375977, 0.18237305, 0.009765625)
+shape = SubResource("BoxShape3D_u1vxa")
