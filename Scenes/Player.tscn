@@ -28,3 +28,23 @@ transform = Transform3D(-2.7984235, 0, 0.27680424, 0, 2.8120804, 0, -0.27680424,
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1530038301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47088623, -0.6874502)
 shape = SubResource("CapsuleShape3D_7hr0d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2035789084]
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer" unique_id=1995811869]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -103.0
+offset_right = 113.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 24
+text = "PRESS E TO COLLECT"
+horizontal_alignment = 1

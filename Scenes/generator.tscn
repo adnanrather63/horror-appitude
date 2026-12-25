@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://sae21i1s6os6"]
 
 [ext_resource type="PackedScene" uid="uid://ccojv7nr5ijdq" path="res://assets/disel_generator.glb" id="1_3lb5q"]
+[ext_resource type="Script" uid="uid://dxv8c14aqsstu" path="res://Scripts/generator.gd" id="1_pyrd2"]
+[ext_resource type="AudioStream" uid="uid://cq002sjw50o3t" path="res://assets/l3hrja-running-generator-163754.mp3" id="3_pkqr7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8su6d"]
 size = Vector3(0.8000488, 0.6296158, 0.44581604)
@@ -9,6 +11,7 @@ size = Vector3(0.8000488, 0.6296158, 0.44581604)
 radius = 1.2257345
 
 [node name="Generator" type="StaticBody3D" unique_id=2071044040]
+script = ExtResource("1_pyrd2")
 
 [node name="GeneratorMesh" parent="." unique_id=423776238 instance=ExtResource("1_3lb5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036071658, 0, -0.04480028)
@@ -22,3 +25,6 @@ shape = SubResource("BoxShape3D_8su6d")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=2024983886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.071585834)
 shape = SubResource("SphereShape3D_3lb5q")
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=2030687458]
+stream = ExtResource("3_pkqr7")

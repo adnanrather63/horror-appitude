@@ -7,19 +7,22 @@ var fuel_cans: int = 0 #
 @export var mouse_sensitivity: float = 0.002
 
 @onready var camera_pivot: Node3D = $CameraPivot
+@onready var prompt_label: Label = $CanvasLayer/PromptLabel
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		call_deferred("_find_bad_scales", get_tree().root)
-func _find_bad_scales(node: Node) -> void:
-		if node is StaticBody3D:
-				var s = node.global_basis.get_scale()
-				if abs(s.x - 0.09429) < 0.01 and abs(s.y - 0.10959) < 0.01:
-						print("BAD SCALE FOUND: ", node.get_path(), " | Scale: ", s)
-		for child in node.get_children():
-				_find_bad_scales(child)
+		prompt_label.visible = false #
+		
+#
+func show_prompt(text: String) -> void:
+		prompt_label.text = text
+		prompt_label.visible = true
+		
+func hide_prompt() -> void:
+		prompt_label.visible = false
+#
 				
 func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed("ui_cancel"):
