@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://c7bdrqkkjdpiy"]
 
+[ext_resource type="Script" uid="uid://bfsbpv2lcgquk" path="res://Scripts/generator_door.gd" id="1_lnwnx"]
+[ext_resource type="PackedScene" uid="uid://jfrd72jxbygl" path="res://assets/door_metal_door_window.glb" id="2_m8jhj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p4rbq"]
+size = Vector3(41.428345, 36.199097, 23.682526)
+
 [node name="GeneratorDoor" type="StaticBody3D" unique_id=819146720]
+script = ExtResource("1_lnwnx")
+
+[node name="Sketchfab_Scene" parent="." unique_id=2043593191 instance=ExtResource("2_m8jhj")]
+transform = Transform3D(0.09816961, 0, 0, 0, 0.09816961, 0, 0, 0, 0.09816961, -0.4262601, 0, 0.7492857)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1864757067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2697144, 17.599548, 0.73681164)
+shape = SubResource("BoxShape3D_p4rbq")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://sae21i1s6os6"]
+
+[ext_resource type="PackedScene" uid="uid://ccojv7nr5ijdq" path="res://assets/disel_generator.glb" id="1_3lb5q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8su6d"]
+size = Vector3(0.8000488, 0.6296158, 0.44581604)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3lb5q"]
+radius = 1.2257345
+
+[node name="Generator" type="StaticBody3D" unique_id=2071044040]
+
+[node name="GeneratorMesh" parent="." unique_id=423776238 instance=ExtResource("1_3lb5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036071658, 0, -0.04480028)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=533194879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028442383, 0.02904892, -0.025413513)
+shape = SubResource("BoxShape3D_8su6d")
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=957619440]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=2024983886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.071585834)
+shape = SubResource("SphereShape3D_3lb5q")
