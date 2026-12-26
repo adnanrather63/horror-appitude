@@ -25,7 +25,7 @@ func _on_body_exited(body: Node3D) -> void:
 		if body == player_in_range:
 				player_in_range = null
 				
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 		if player_in_range and not is_running and Input.is_action_just_pressed("interact"):
 				if player_in_range.fuel_cans >= 3:
 						start_generator()
