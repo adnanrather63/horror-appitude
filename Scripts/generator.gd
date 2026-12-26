@@ -9,6 +9,8 @@ extends StaticBody3D
 
 var player_in_range: Node3D = null
 var is_running: bool = false
+var fuel_added: int = 0
+var required_fuel: int = 3
 var original_mesh_pos: Vector3
 
 func _ready() -> void:
@@ -17,20 +19,38 @@ func _ready() -> void:
 		interact_zone.body_exited.connect(_on_body_exited)
 		
 func _on_body_entered(body: Node3D) -> void:
-		if "fuel_cans" in body:
+		if body.has_method("consume_held_item"):
 				player_in_range = body
-				print("Press E to start generator (Need 3 fuel cans)")
+				update_prompt()
 				
 func _on_body_exited(body: Node3D) -> void:
 		if body == player_in_range:
+				if body.has_method("hide_prompt"):
+						body.hide_prompt()
 				player_in_range = null
 				
+func update_prompt() -> void:
+		if player_in_range == null or not player_in_range.has_method("show_prompt"):
+				return
+				
+		if fuel_added >= required_fuel:
+				player_in_range.show_prompt("FUEL CANS (3/3)")
+		elif player_in_range.held_item != null and player_in_range.held_item.is_in_group("fuel_can"):
+				player_in_range.show_prompt("PRESS E TO INSERT FUEL CAN (%d/%d)" % [fuel_added, required_fuel])
+		else:
+				player_in_range.show_prompt("FUEL CANS (%d/%d)" % [fuel_added, required_fuel])
+				
 func _process(_delta: float) -> void:
-		if player_in_range and not is_running and Input.is_action_just_pressed("interact"):
-				if player_in_range.fuel_cans >= 3:
-						start_generator()
+		if player_in_range and fuel_added < required_fuel and Input.is_action_just_pressed("interact"):
+				if player_in_range.held_item != null and player_in_range.held_item.is_in_group("fuel_can"):
+					player_in_range.consume_held_item()
+					fuel_added += 1
+					update_prompt()
+				
+					if fuel_added >= required_fuel:
+							start_generator()
 				else:
-						print("Not enough fuel! You have ", player_in_range.fuel_cans, "/3")
+					update_prompt()
 						
 		if is_running:
 				var random_offset = Vector3(
@@ -46,3 +66,9 @@ func start_generator() -> void:
 		
 		if door and door.has_method("open_door"):
 				door.open_door()
+				
+		await get_tree().create_timer(8.0).timeout
+		is_running = false
+		mesh.position = original_mesh_pos
+		engine_sound.stop()
+		print("Generator stopped!")

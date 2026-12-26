@@ -87,13 +87,28 @@ func drop_item() -> void:
 		held_item = null
 		
 		item.reparent(get_tree().current_scene)
+		item.scale = held_item_original_scale
+		item.rotation = Vector3(0, rotation.y, 0)
 		
+		var drop_pos = global_position + (-global_transform.basis.z * 1.5)
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create(drop_pos + Vector3.UP * 1.0, drop_pos + Vector3.DOWN * 10.0)
+		query.exclude = [self]
+		var result = space_state.intersect_ray(query)
 		
+		if result:
+				item.global_position = result.position + Vector3(0, 0.6, 0)
+		else:
+				item.global_position = drop_pos
+				
 		if item is Area3D:
 				item.monitoring = true
-				item.monitorable = true
+				item.monitoring = true
 				
+		hide_prompt()
+		
 func consume_held_item() -> void:
 		if held_item != null:
 				held_item.queue_free()
 				held_item = null
+				hide_prompt()
