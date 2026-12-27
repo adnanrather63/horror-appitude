@@ -70,7 +70,7 @@ func start_generator() -> void:
 		if door and door.has_method("open_door"):
 				door.open_door()
 				
-		await get_tree().create_timer(8.0).timeout
+		await get_tree().create_timer(2.0).timeout
 		is_running = false
 		mesh.position = original_mesh_pos
 		engine_sound.stop()

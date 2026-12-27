@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://jfrd72jxbygl" path="res://assets/door_metal_door_window.glb" id="2_m8jhj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p4rbq"]
-size = Vector3(41.428345, 36.199097, 23.682526)
+size = Vector3(36.569, 36.199097, 5.548938)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lnwnx"]
+size = Vector3(39.923523, 37.677734, 34.095406)
 
 [node name="GeneratorDoor" type="StaticBody3D" unique_id=819146720]
 script = ExtResource("1_lnwnx")
@@ -13,5 +16,11 @@ script = ExtResource("1_lnwnx")
 transform = Transform3D(0.09816961, 0, 0, 0, 0.09816961, 0, 0, 0, 0.09816961, -0.4262601, 0, 0.7492857)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1864757067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2697144, 17.599548, 0.73681164)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34132385, 17.599548, 0.60378504)
 shape = SubResource("BoxShape3D_p4rbq")
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=1826723979]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=1510003640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08242798, 18.338867, 2.4300613)
+shape = SubResource("BoxShape3D_lnwnx")

@@ -9,8 +9,6 @@ height = 3.5
 [node name="Player" type="CharacterBody3D" unique_id=1914617561 groups=["player"]]
 script = ExtResource("1_rpqav")
 speed = 10.0
-jump_velocity = null
-mouse_sensitivity = null
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1441021362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55323994, 0.14762306)
@@ -19,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55323994, 0.14762306)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.578197, -0.91731393)
 
 [node name="Hand" type="Marker3D" parent="CameraPivot/Camera3D" unique_id=222074607]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4480404, -0.3, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, -0.48, -0.75)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot" unique_id=274811586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6315368, 0)
