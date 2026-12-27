@@ -12,6 +12,8 @@ var fuel_cans: int = 0 #
 
 var held_item: Node3D = null
 var held_item_original_scale: Vector3 = Vector3.ONE
+var pickup_msg_id: int = 0
+var is_showing_item_name: bool = false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
@@ -20,14 +22,17 @@ func _ready() -> void:
 		
 #
 func show_prompt(text: String) -> void:
+		is_showing_item_name = false
 		prompt_label.text = text
 		prompt_label.visible = true
 		
 func hide_prompt() -> void:
 		if held_item != null:
-				prompt_label.text = "PRESS Q TO DROP"
+				if not is_showing_item_name:
+					prompt_label.text = "PRESS Q TO DROP"
 				prompt_label.visible = true
 		else:
+				is_showing_item_name = false
 				prompt_label.visible = false
 #
 				
@@ -76,15 +81,34 @@ func pick_up_item(item: Node3D) -> bool:
 		item.rotation = Vector3.ZERO
 		item.scale = held_item_original_scale * 0.4
 		
-		show_prompt("PRESS Q TO DROP")
+		pickup_msg_id += 1
+		if "item_name" in item and item and item.item_name != "":
+				is_showing_item_name = true
+				prompt_label.text = item.item_name + "\nPRESS Q TO DROP"
+				prompt_label.visible = true
+				_hide_item_name_later(pickup_msg_id)
+		else:
+				is_showing_item_name = false
+				prompt_label.text = "PRESS Q TO DROP"
+				prompt_label.visible = true
+				
 		return true
 		
+func _hide_item_name_later(msg_id: int) -> void:
+		await get_tree().create_timer(3.0).timeout
+		if msg_id == pickup_msg_id and held_item != null and is_showing_item_name:
+				is_showing_item_name = false
+				prompt_label.text = "PRESS Q TO DROP"
+				prompt_label.visible = true
+				
 func drop_item() -> void:
-		if held_item ==null:
+		if held_item == null:
 				return
 				
 		var item = held_item
 		held_item = null
+		pickup_msg_id += 1
+		is_showing_item_name = false
 		
 		item.reparent(get_tree().current_scene)
 		item.scale = held_item_original_scale
@@ -93,22 +117,28 @@ func drop_item() -> void:
 		var drop_pos = global_position + (-global_transform.basis.z * 1.5)
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(drop_pos + Vector3.UP * 1.0, drop_pos + Vector3.DOWN * 10.0)
-		query.exclude = [self]
 		var result = space_state.intersect_ray(query)
 		
 		if result:
-				item.global_position = result.position + Vector3(0, 0.6, 0)
+				var y_offset: float = 0.6
+				if "drop_height" in item:
+						y_offset = item.drop_height
+				elif item.is_in_group("key"):
+						y_offset = 0.05
+				item.global_position = result.position + Vector3(0, y_offset, 0)
 		else:
 				item.global_position = drop_pos
 				
 		if item is Area3D:
 				item.monitoring = true
-				item.monitoring = true
+				item.monitorable = true
 				
 		hide_prompt()
 		
 func consume_held_item() -> void:
 		if held_item != null:
+				pickup_msg_id += 1
+				is_showing_item_name = false
 				held_item.queue_free()
 				held_item = null
 				hide_prompt()
