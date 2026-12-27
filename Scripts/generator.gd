@@ -2,10 +2,12 @@ extends StaticBody3D
 
 @export var door: Node3D
 @export var shake_intensity: float = 0.03
+@export var key_scene: PackedScene
 
 @onready var mesh: Node3D = $GeneratorMesh
 @onready var interact_zone: Area3D = $InteractZone
 @onready var engine_sound: AudioStreamPlayer3D = $EngineSound
+@onready var key_spawn_point: Marker3D = $KeySpawnPoint
 
 var player_in_range: Node3D = null
 var is_running: bool = false
@@ -36,7 +38,7 @@ func update_prompt() -> void:
 		if fuel_added >= required_fuel:
 				player_in_range.show_prompt("FUEL CANS (3/3)")
 		elif player_in_range.held_item != null and player_in_range.held_item.is_in_group("fuel_can"):
-				player_in_range.show_prompt("PRESS E TO INSERT FUEL CAN (%d/%d)" % [fuel_added, required_fuel])
+				player_in_range.show_prompt("PRESS E TO INSERT FUEL CANS (%d/%d)" % [fuel_added, required_fuel])
 		else:
 				player_in_range.show_prompt("FUEL CANS (%d/%d)" % [fuel_added, required_fuel])
 				
@@ -59,6 +61,7 @@ func _process(_delta: float) -> void:
 						randf_range(-shake_intensity, shake_intensity)
 				)
 				mesh.position = original_mesh_pos + random_offset
+				
 func start_generator() -> void:
 		is_running = true
 		engine_sound.play()
@@ -72,3 +75,16 @@ func start_generator() -> void:
 		mesh.position = original_mesh_pos
 		engine_sound.stop()
 		print("Generator stopped!")
+		drop_key()
+		
+func drop_key() -> void:
+		if key_scene == null:
+				push_warning("Key Scene is not assigned in the Generator Inspector")
+				return
+				
+		var key_instance = key_scene.instantiate()
+		get_tree().current_scene.add_child(key_instance)
+		
+		key_instance.global_position = key_spawn_point.global_position + Vector3(0, 0.6, 0)
+		var tween = create_tween()
+		tween.tween_property(key_instance, "global_position", key_spawn_point.global_position, 0.4).set_ease(Tween.EASE_OUT)

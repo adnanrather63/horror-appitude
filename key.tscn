@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7ynbn01i4q2a"]
+
+[ext_resource type="Script" uid="uid://bw7gvy34d3fxr" path="res://Scripts/key.gd" id="1_p0yg6"]
+[ext_resource type="PackedScene" uid="uid://dj7g15bfsgdq6" path="res://assets/key.glb" id="1_up4cr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_up4cr"]
+radius = 1.6616105
+
+[node name="Key" type="Area3D" unique_id=1397381903]
+script = ExtResource("1_p0yg6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1784006345]
+shape = SubResource("SphereShape3D_up4cr")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1376626170 instance=ExtResource("1_up4cr")]
+transform = Transform3D(0.002224133, 0, 0, 0, 8.297461e-05, -0.0022225846, 0, 0.0022225846, 8.297461e-05, 0.10183096, 0.055173993, 0.1535927)

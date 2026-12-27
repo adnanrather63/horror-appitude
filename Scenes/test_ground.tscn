@@ -2,16 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://cx7hthx6lcpgq" path="res://Scenes/Player.tscn" id="1_quavu"]
 [ext_resource type="PackedScene" uid="uid://dvfvqj6a56doy" path="res://Scenes/fuel_can.tscn" id="2_6h2m2"]
+[ext_resource type="PackedScene" uid="uid://sae21i1s6os6" path="res://Scenes/generator.tscn" id="3_i6jhg"]
 
 [node name="TestGround" type="Node3D" unique_id=252132695]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1805266864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26739502, 0, 1.5968018)
+[node name="FuelCan" parent="." unique_id=2139820583 instance=ExtResource("2_6h2m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26739502, 0.95015836, -26.545153)
+
+[node name="FuelCan2" parent="FuelCan" unique_id=433399628 instance=ExtResource("2_6h2m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7201033, 0, 0)
+
+[node name="FuelCan3" parent="FuelCan" unique_id=835604819 instance=ExtResource("2_6h2m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4400873, 0, 0)
+
+[node name="Generator" parent="FuelCan" unique_id=2071044040 instance=ExtResource("3_i6jhg")]
+transform = Transform3D(2.1852627, 0, 0, 0, 2.1852627, 0, 0, 0, 2.1852627, -4.4400873, 0.32822132, 4.44512)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FuelCan" unique_id=1805266864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95015836, 28.141954)
 use_collision = true
 size = Vector3(17.612427, 1, 63.442627)
 
-[node name="Player" parent="CSGBox3D" unique_id=1914617561 instance=ExtResource("1_quavu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1786847, -28.257679)
-
-[node name="FuelCan" parent="CSGBox3D/Player" unique_id=2139820583 instance=ExtResource("2_6h2m2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2285264, -1.1039658)
+[node name="Player" parent="FuelCan/CSGBox3D" unique_id=1914617561 instance=ExtResource("1_quavu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6425352, -23.60007)
