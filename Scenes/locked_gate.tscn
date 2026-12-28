@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://daxdl4j6rhniw"]
+
+[ext_resource type="Script" uid="uid://dwndju7a12icc" path="res://Scripts/locked_gate.gd" id="1_2nurh"]
+[ext_resource type="PackedScene" uid="uid://c7ynbn01i4q2a" path="res://Scenes/key.tscn" id="2_pxg5l"]
+[ext_resource type="PackedScene" uid="uid://dxbl5avwrgyai" path="res://assets/door.glb" id="2_rdik3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rdik3"]
+size = Vector3(2.3163452, 4.1657715, 0.60668945)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxg5l"]
+size = Vector3(2.9139404, 4.522583, 1.4157715)
+
+[node name="LockedGate" type="Node3D" unique_id=637426612]
+script = ExtResource("1_2nurh")
+required_key_scene = ExtResource("2_pxg5l")
+
+[node name="GateBody" type="StaticBody3D" parent="." unique_id=2105190324]
+
+[node name="Sketchfab_Scene" parent="GateBody" unique_id=2100030064 instance=ExtResource("2_rdik3")]
+transform = Transform3D(0.018638516, 0, 0, 0, 0.018638516, 0, 0, 0, 0.018638516, 0.04465413, 3.6092782, -0.1895051)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateBody" unique_id=1170599774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04385376, 1.7056885, -0.19665527)
+shape = SubResource("BoxShape3D_rdik3")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=915878597]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=463616757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0038452148, 1.7612915, -0.20788574)
+shape = SubResource("BoxShape3D_pxg5l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=457815989]
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer" unique_id=712149743]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
