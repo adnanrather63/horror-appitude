@@ -9,6 +9,7 @@ extends Node3D
 @onready var gate_body: StaticBody3D = $GateBody
 @onready var interact_area: Area3D = $InteractArea
 @onready var prompt_label: Label = get_node_or_null("CanvasLayer/PromptLabel")
+@onready var open_sound: AudioStreamPlayer3D = get_node_or_null("OpenSound")
 
 var player_in_range: Node = null
 var is_open: bool = false
@@ -40,7 +41,7 @@ func _process(_delta: float) -> void:
 		if _get_held_key(player_in_range) != null:
 				_show_prompt("PRESS E TO OPEN")
 		else:
-				_show_prompt("NEED GATE KEY")
+				_show_prompt("need gate key")
 				
 func _unhandled_input(event: InputEvent) -> void:
 		if is_open or player_in_range == null:
@@ -88,14 +89,22 @@ func _unlock_and_open(held_key: Node) -> void:
 		_hide_prompt()
 		
 		if remove_key_on_use and is_instance_valid(held_key):
-				if player_in_range != null and "held_item" in player_in_range and player_in_range.held_item == held_key:
-						player_in_range.held_item = null
-				if held_key.get_parent() != null:
-						held_key.get_parent().remove_child(held_key)
-				held_key.queue_free()
-				if player_in_range != null and player_in_range.has_method("update_ui"):
-						player_in_range.update_ui()
-						
+				if player_in_range != null and "held_item" in player_in_range and player_in_range.held_item == held_key and player_in_range.has_method("consume_held_item"):
+						player_in_range.consume_held_item()
+				else:
+						if player_in_range != null and "held_item" in player_in_range and player_in_range.held_item == held_key:
+								player_in_range.held_item = null
+						if held_key.get_parent() != null:
+								held_key.get_parent().remove_child(held_key)
+						held_key.queue_free()
+						if player_in_range != null and player_in_range.has_method("hide_prompt"):
+								player_in_range.hide_prompt()
+								
+		if open_sound!= null and open_sound.stream != null:
+				open_sound.play()
+		else:
+				push_warning("LockedGate: OpenSound node is missing or has no audio Stream assigned.")
+								
 		var target_pos: Vector3 = gate_body.position + Vector3(0.0, open_height, 0.0)
 		var tween: Tween = create_tween()
 		tween.set_trans(Tween.TRANS_SINE)

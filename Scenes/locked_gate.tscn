@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwndju7a12icc" path="res://Scripts/locked_gate.gd" id="1_2nurh"]
 [ext_resource type="PackedScene" uid="uid://c7ynbn01i4q2a" path="res://Scenes/key.tscn" id="2_pxg5l"]
 [ext_resource type="PackedScene" uid="uid://dxbl5avwrgyai" path="res://assets/door.glb" id="2_rdik3"]
+[ext_resource type="AudioStream" uid="uid://ci0pq4kpimee" path="res://assets/freesound_community-sliding-noise-v2-83483.mp3" id="4_yedpb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rdik3"]
 size = Vector3(2.3163452, 4.1657715, 0.60668945)
@@ -37,9 +38,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -23.0
-offset_right = 20.0
+offset_left = -117.0
+offset_top = -128.0
+offset_right = 117.0
+offset_bottom = -89.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 28
+text = "PRESS E TO OPEN"
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="." unique_id=1703095886]
+stream = ExtResource("4_yedpb")
+volume_db = 6.0
