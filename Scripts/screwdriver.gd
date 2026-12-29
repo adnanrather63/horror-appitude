@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var item_name: String = "GATE KEY"
+@export var item_name: String = "SCREWDRIVER VENT"
 @export var drop_height: float = 0.2
 
 var player_in_range: Node3D = null
