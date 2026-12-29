@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://37n5ohbxbf32"]
 
-[ext_resource type="Script" uid="uid://ca00sxri2ixnv" path="res://safe.gd" id="1_xrekv"]
+[ext_resource type="Script" uid="uid://ca00sxri2ixnv" path="res://Scripts/safe.gd" id="1_xrekv"]
+[ext_resource type="PackedScene" uid="uid://5hmitftlly5a" path="res://Scenes/screwdriver.tscn" id="2_342nx"]
 [ext_resource type="PackedScene" uid="uid://dgxgvw0gc5sht" path="res://assets/old_safe.glb" id="2_k8se0"]
 [ext_resource type="PackedScene" uid="uid://kkxwpsmp8fny" path="res://assets/cc0_-_keypad_door_lock.glb" id="3_23s64"]
 
@@ -12,6 +13,7 @@ size = Vector3(0.70196533, 1.1912842, 1.0053711)
 
 [node name="Safe" type="StaticBody3D" unique_id=1616887253]
 script = ExtResource("1_xrekv")
+reward_scene = ExtResource("2_342nx")
 
 [node name="Sketchfab_Scene" parent="." unique_id=1130549549 instance=ExtResource("2_k8se0")]
 transform = Transform3D(0.019955197, 0, 0, 0, 0.019955197, 0, 0, 0, 0.019955197, 0, 0, 0)
@@ -30,7 +32,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8175122, 2.2829711, -1.0513
 shape = SubResource("BoxShape3D_342nx")
 
 [node name="RewardSpawn" type="Marker3D" parent="." unique_id=1279838964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4733272, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4733272, 0.267717, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1875123241]
 
@@ -133,3 +135,5 @@ text = "0"
 [node name="Button12" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=551351647]
 layout_mode = 2
 text = "X"
+
+[editable path="Sketchfab_Scene"]

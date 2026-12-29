@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://5hmitftlly5a"]
+
+[ext_resource type="Script" uid="uid://bw7gvy34d3fxr" path="res://Scripts/key.gd" id="1_f86yn"]
+[ext_resource type="PackedScene" uid="uid://bsg5xtyg50bqw" path="res://assets/free_screwdriver.glb" id="2_f86yn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_up4cr"]
+radius = 1.6616105
+
+[node name="Screwdriver" type="Area3D" unique_id=1397381903]
+script = ExtResource("1_f86yn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1784006345]
+shape = SubResource("SphereShape3D_up4cr")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1515315496 instance=ExtResource("2_f86yn")]
+transform = Transform3D(0.0011592762, 0, 0, 0, -5.0673573e-11, 0.0011592762, 0, -0.0011592762, -5.0673573e-11, 0, 0, 0)
