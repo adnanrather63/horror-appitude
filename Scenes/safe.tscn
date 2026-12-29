@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://37n5ohbxbf32"]
+
+[ext_resource type="Script" uid="uid://ca00sxri2ixnv" path="res://safe.gd" id="1_xrekv"]
+[ext_resource type="PackedScene" uid="uid://dgxgvw0gc5sht" path="res://assets/old_safe.glb" id="2_k8se0"]
+[ext_resource type="PackedScene" uid="uid://kkxwpsmp8fny" path="res://assets/cc0_-_keypad_door_lock.glb" id="3_23s64"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23s64"]
+size = Vector3(3.8598633, 5.2519836, 4.147888)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_342nx"]
+size = Vector3(0.70196533, 1.1912842, 1.0053711)
+
+[node name="Safe" type="StaticBody3D" unique_id=1616887253]
+script = ExtResource("1_xrekv")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1130549549 instance=ExtResource("2_k8se0")]
+transform = Transform3D(0.019955197, 0, 0, 0, 0.019955197, 0, 0, 0, 0.019955197, 0, 0, 0)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1479100987 instance=ExtResource("3_23s64")]
+transform = Transform3D(0.24076949, 0, 6.7363057, 0, 6.740607, 0, -6.7363057, 0, 0.24076949, 0.56076443, 2.1570604, -0.9951748)
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1357066858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4299316, 1.8860016, 0.013885498)
+shape = SubResource("BoxShape3D_23s64")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1930354199]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=295359566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8175122, 2.2829711, -1.0513784)
+shape = SubResource("BoxShape3D_342nx")
+
+[node name="RewardSpawn" type="Marker3D" parent="." unique_id=1279838964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4733272, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1875123241]
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer" unique_id=1729742937]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -97.5
+offset_top = -110.0
+offset_right = 97.5
+offset_bottom = -87.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "PRESS E TO USE NUMPAD"
+
+[node name="KeypadUI" type="Panel" parent="CanvasLayer" unique_id=1360445337]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -125.0
+offset_right = 100.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/KeypadUI" unique_id=82244444]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.5
+offset_top = -81.5
+offset_right = 31.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CodeDisplay" type="Label" parent="CanvasLayer/KeypadUI/VBoxContainer" unique_id=625708425]
+layout_mode = 2
+text = "----"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/KeypadUI/VBoxContainer" unique_id=1769494984]
+layout_mode = 2
+columns = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=976550208]
+layout_mode = 2
+text = "1"
+
+[node name="Button2" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=2080940273]
+layout_mode = 2
+text = "2"
+
+[node name="Button3" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=1964945998]
+layout_mode = 2
+text = "3"
+
+[node name="Button4" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=1755402811]
+layout_mode = 2
+text = "4"
+
+[node name="Button5" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=347812427]
+layout_mode = 2
+text = "5"
+
+[node name="Button6" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=87851609]
+layout_mode = 2
+text = "6"
+
+[node name="Button7" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=378081506]
+layout_mode = 2
+text = "7"
+
+[node name="Button8" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=1238855057]
+layout_mode = 2
+text = "8"
+
+[node name="Button9" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=926923699]
+layout_mode = 2
+text = "9"
+
+[node name="Button10" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=1021481062]
+layout_mode = 2
+text = "C"
+
+[node name="Button11" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=1166930873]
+layout_mode = 2
+text = "0"
+
+[node name="Button12" type="Button" parent="CanvasLayer/KeypadUI/VBoxContainer/GridContainer" unique_id=551351647]
+layout_mode = 2
+text = "X"
