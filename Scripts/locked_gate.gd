@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 		if _get_held_key(player_in_range) != null:
 				_show_prompt("PRESS E TO OPEN")
 		else:
-				_show_prompt("need gate key")
+				_show_prompt("need gate key!")
 				
 func _unhandled_input(event: InputEvent) -> void:
 		if is_open or player_in_range == null:
