@@ -3,12 +3,16 @@ extends CharacterBody3D
 var keys: Array[String] = []
 var fuel_cans: int = 0 #
 @export var speed: float = 6.0
+@export var crouch_speed: float = 3.0
+@export var crouch_height: float = 1.0
+@export var crouch_transition_speed: float = 10.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var hand: Marker3D = $CameraPivot/Camera3D/Hand
 @onready var prompt_label: Label = $CanvasLayer/PromptLabel
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var held_item: Node3D = null
 var held_item_original_scale: Vector3 = Vector3.ONE
@@ -16,11 +20,36 @@ var pickup_msg_id: int = 0
 var is_showing_item_name: bool = false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+var is_crouching: bool = false
+var standing_height: float = 2.0
+var active_crouch_height: float = 1.0
+var standing_col_y: float = 0.0
+var standing_cam_y: float = 0.0
+var crouch_cam_y: float = 0.0
+
 func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		prompt_label.visible = false #
+		prompt_label.visible = false
+		standing_cam_y = camera_pivot.position.y
+		standing_col_y = collision_shape.position.y
+		collision_shape.shape = collision_shape.shape.duplicate()
 		
-#
+		if collision_shape.shape is CapsuleShape3D:
+				var cap:= collision_shape.shape as CapsuleShape3D
+				standing_height = cap.height
+				active_crouch_height = clampf(crouch_height, cap.radius * 2.0, standing_height)
+		elif collision_shape.shape is CylinderShape3D:
+				var cyl := collision_shape.shape as CylinderShape3D
+				standing_height = cyl.height
+				active_crouch_height = clampf(crouch_height, 0.2, standing_height)
+		elif collision_shape.shape is BoxShape3D:
+				var box := collision_shape.shape as BoxShape3D
+				standing_height = box.size.y
+				active_crouch_height = clampf(crouch_height, 0.2, standing_height)
+				
+		var bottom_y: float = standing_col_y - standing_height * 0.5
+		crouch_cam_y = maxf(standing_cam_y - (standing_height - active_crouch_height), bottom_y + 0.25)
+		
 func show_prompt(text: String) -> void:
 		is_showing_item_name = false
 		prompt_label.text = text
@@ -51,10 +80,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 		if not is_on_floor():
 				velocity.y -= gravity * delta
+				
+		if Input.is_action_pressed("crouch"):
+				if not is_crouching:
+						_set_crouch(true)
+		elif is_crouching and _can_stand_up():
+				_set_crouch(false)
+				
+		var target_cam_y: float = crouch_cam_y if is_crouching else standing_cam_y
+		camera_pivot.position.y = lerpf(camera_pivot.position.y, target_cam_y, clampf(crouch_transition_speed * delta, 0.0, 1.0))
+		
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 					velocity.y = jump_velocity
+					
 		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 		var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+		var current_speed: float = crouch_speed if is_crouching else speed
 			
 		if direction:
 				velocity.x = direction.x * speed
@@ -63,6 +104,26 @@ func _physics_process(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0.0, speed)
 				velocity.z = move_toward(velocity.z, 0.0, speed)
 		move_and_slide()
+		
+func _set_crouch(crouching: bool) -> void:
+		is_crouching = crouching
+		var target_height: float = active_crouch_height if crouching else standing_height
+		var bottom_y: float = standing_col_y - standing_height * 0.5
+		
+		if collision_shape.shape is CapsuleShape3D:
+				(collision_shape.shape as CapsuleShape3D).height = target_height
+		elif collision_shape.shape is CylinderShape3D:
+				(collision_shape.shape as CylinderShape3D).height = target_height
+		elif collision_shape.shape is BoxShape3D:
+				(collision_shape.shape as BoxShape3D).size.y = target_height
+				
+		collision_shape.position.y = bottom_y + target_height * 0.5
+		
+func _can_stand_up() -> bool:
+		var diff: float = standing_height - active_crouch_height
+		if diff <= 0.01:
+				return true
+		return not test_move(global_transform, Vector3.UP * diff)
 		
 func pick_up_item(item: Node3D) -> bool:
 		if held_item != null:
