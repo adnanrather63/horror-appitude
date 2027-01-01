@@ -3,9 +3,9 @@ extends CharacterBody3D
 var keys: Array[String] = []
 var fuel_cans: int = 0 #
 @export var speed: float = 6.0
-@export var crouch_speed: float = 3.0
+@export var crouch_speed: float = 4
 @export var crouch_height: float = 1.0
-@export var crouch_transition_speed: float = 10.0
+@export var crouch_transition_speed: float = 10
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
 
@@ -13,6 +13,7 @@ var fuel_cans: int = 0 #
 @onready var hand: Marker3D = $CameraPivot/Camera3D/Hand
 @onready var prompt_label: Label = $CanvasLayer/PromptLabel
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var ceiling_check: ShapeCast3D = $CeilingCheck
 
 var held_item: Node3D = null
 var held_item_original_scale: Vector3 = Vector3.ONE
@@ -84,13 +85,15 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("crouch"):
 				if not is_crouching:
 						_set_crouch(true)
-		elif is_crouching and _can_stand_up():
-				_set_crouch(false)
+		elif is_crouching:
+				ceiling_check.force_shapecast_update()
+				if _can_stand_up() and not ceiling_check.is_colliding():
+						_set_crouch(false)
 				
 		var target_cam_y: float = crouch_cam_y if is_crouching else standing_cam_y
 		camera_pivot.position.y = lerpf(camera_pivot.position.y, target_cam_y, clampf(crouch_transition_speed * delta, 0.0, 1.0))
 		
-		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if Input.is_action_just_pressed("ui_accept") and is_on_floor() and not is_crouching:
 					velocity.y = jump_velocity
 					
 		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -98,11 +101,11 @@ func _physics_process(delta: float) -> void:
 		var current_speed: float = crouch_speed if is_crouching else speed
 			
 		if direction:
-				velocity.x = direction.x * speed
-				velocity.z = direction.z * speed
+				velocity.x = direction.x * current_speed
+				velocity.z = direction.z * current_speed
 		else:
-				velocity.x = move_toward(velocity.x, 0.0, speed)
-				velocity.z = move_toward(velocity.z, 0.0, speed)
+				velocity.x = move_toward(velocity.x, 0.0, current_speed)
+				velocity.z = move_toward(velocity.z, 0.0, current_speed)
 		move_and_slide()
 		
 func _set_crouch(crouching: bool) -> void:
@@ -123,7 +126,7 @@ func _can_stand_up() -> bool:
 		var diff: float = standing_height - active_crouch_height
 		if diff <= 0.01:
 				return true
-		return not test_move(global_transform, Vector3.UP * diff)
+		return not test_move(global_transform, Vector3.UP * (diff + 0.1))
 		
 func pick_up_item(item: Node3D) -> bool:
 		if held_item != null:
