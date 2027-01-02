@@ -22,6 +22,7 @@ var is_showing_item_name: bool = false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 var is_crouching: bool = false
+var stand_up_timer: float = 0.0
 var standing_height: float = 2.0
 var active_crouch_height: float = 1.0
 var standing_col_y: float = 0.0
@@ -83,12 +84,18 @@ func _physics_process(delta: float) -> void:
 				velocity.y -= gravity * delta
 				
 		if Input.is_action_pressed("crouch"):
+				stand_up_timer = 0.0
 				if not is_crouching:
 						_set_crouch(true)
 		elif is_crouching:
 				ceiling_check.force_shapecast_update()
 				if _can_stand_up() and not ceiling_check.is_colliding():
-						_set_crouch(false)
+						stand_up_timer += delta
+						if stand_up_timer >= 0.15:
+								_set_crouch(false)
+								stand_up_timer = 0.0
+				else:
+						stand_up_timer = 0
 				
 		var target_cam_y: float = crouch_cam_y if is_crouching else standing_cam_y
 		camera_pivot.position.y = lerpf(camera_pivot.position.y, target_cam_y, clampf(crouch_transition_speed * delta, 0.0, 1.0))
